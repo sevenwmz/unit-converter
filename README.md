@@ -30,6 +30,7 @@ unit-converter/
 │  ├─ Model/       # Domain types: quantity, mode, unit definition, segment
 │  ├─ Interface/   # Provider, strategy, factory, parser contracts
 │  ├─ Strategy/    # Linear/affine strategies and the mode factory
+│  ├─ Function/     # Free-text compound expression parser
 │  └─ Utilities/   # Conversion-specific exceptions
 └─ ConvertTest/     # MSTest test project
 ```
@@ -81,3 +82,11 @@ pressure are linear.
 - Internal arithmetic uses `double`.
 - Tests compare with a tolerance of `1e-6`; the console client formats
   results to four decimal places.
+
+## Free-Text Parsing
+
+A compound expression such as `10 ft 2 in` is split on whitespace (spaces,
+tabs, CR/LF, non-breaking and full-width spaces) into value/unit pairs.
+Numbers are parsed with the invariant culture. A malformed expression throws
+`InvalidUnitExpressionException`; a symbol missing from the definitions
+throws `UnknownUnitException`.
