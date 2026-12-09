@@ -122,6 +122,18 @@ expression such as `10 ft 2 in`, sums each segment in the base unit, and
 converts the total to the target unit. Segments of different quantities, or a
 target from another quantity, raise `IncompatibleUnitsException`.
 
+## Console Client
+
+`Program.cs` assembles the engine through the DI container, runs a built-in demo
+aligned with the test anchors, and then enters an interactive loop:
+
+- A pair `value fromUnit toUnit` (e.g. `20 °C K`) and a compound expression
+  `1 ft 2 in cm` are both accepted; the last token is the target unit.
+- Temperature aliases are normalized: `C`/`c` maps to `°C`, `F`/`f` to `°F`;
+  other symbols are matched case-insensitively.
+- Results are formatted to four decimal places; converter exceptions are printed
+  as friendly error messages without crashing the loop.
+
 ## Assumptions and Omissions
 
 - Arithmetic uses `double`; the console formats results to four decimal places
@@ -132,3 +144,16 @@ target from another quantity, raise `IncompatibleUnitsException`.
   are not implemented.
 - Compound free-text input such as `10 ft 2 in` is supported; a single
   value/unit pair is the common case.
+
+## Development Notes
+
+- **Process:** the library was built test-first. Each component (strategy,
+  parser, provider, converter) landed as a red test commit followed by a green
+  implementation commit; the commit history shows the red-green sequence.
+- **AI assistance:** AI was used to scaffold the solution and draft tests and
+  implementation code; conversion anchors, arithmetic, and the resulting
+  build/test state were verified locally on the machine.
+- **Next steps:** switch the arithmetic to `decimal` if financial or
+  high-precision use is expected; add unit-system presets (SI vs. US units);
+  expose a configuration flag to choose between the hard-coded and JSON
+  provider; add more quantities beyond temperature, length, mass, and pressure.
