@@ -198,4 +198,9 @@ directly. A commented manual-wiring snippet is left in `Program.cs`.
 
 ## Time Spent
 
-- <to fill: actual hours spent on the exercise, e.g. 3.5 hours>
+- Total: about 3.5 hours.
+  - Reading and understanding the requirements: ~40 minutes.
+  - Validating the requirements, implementing the code, debugging, and adjusting
+    the design: ~2 hours.
+  - AI-assisted development, including the automated operations driven through
+    Doubao: ~0.5+ hours.
