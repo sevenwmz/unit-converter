@@ -33,6 +33,7 @@ unit-converter/
 │  ├─ Function/     # Free-text compound expression parser
 │  ├─ Provider/     # Unit definition providers (hard-coded, JSON-backed)
 │  ├─ UnitConverter/# Single-value converter bridged through the base unit
+│  ├─ CompoundConverter/ # Multi-segment compound expression converter
 │  └─ Utilities/   # Conversion-specific exceptions
 └─ ConvertTest/     # MSTest test project
 ```
@@ -113,6 +114,13 @@ the provider table, rejects unknown symbols with `UnknownUnitException`, and
 rejects conversions between different quantities with
 `IncompatibleUnitsException`. Matching units are bridged through the base unit
 by the resolved strategy.
+
+## Compound Converter
+
+`CompoundUnitConverter.Convert(expression, toSymbol)` parses a multi-segment
+expression such as `10 ft 2 in`, sums each segment in the base unit, and
+converts the total to the target unit. Segments of different quantities, or a
+target from another quantity, raise `IncompatibleUnitsException`.
 
 ## Assumptions and Omissions
 
