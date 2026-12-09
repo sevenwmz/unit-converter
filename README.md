@@ -31,6 +31,7 @@ unit-converter/
 │  ├─ Interface/   # Provider, strategy, factory, parser contracts
 │  ├─ Strategy/    # Linear/affine strategies and the mode factory
 │  ├─ Function/     # Free-text compound expression parser
+│  ├─ Provider/     # Unit definition providers (hard-coded, JSON-backed)
 │  └─ Utilities/   # Conversion-specific exceptions
 └─ ConvertTest/     # MSTest test project
 ```
@@ -90,3 +91,10 @@ tabs, CR/LF, non-breaking and full-width spaces) into value/unit pairs.
 Numbers are parsed with the invariant culture. A malformed expression throws
 `InvalidUnitExpressionException`; a symbol missing from the definitions
 throws `UnknownUnitException`.
+
+## Unit Definitions Provider
+
+`IUnitDefinitionProvider` supplies the symbol-indexed definition table. The
+hard-coded provider groups units by quantity (temperature, length, mass,
+pressure) and concatenates them; adding a unit is a local change inside one
+group, with no change to conversion logic. Lookup is case-insensitive.
