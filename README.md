@@ -32,6 +32,7 @@ unit-converter/
 │  ├─ Strategy/    # Linear/affine strategies and the mode factory
 │  ├─ Function/     # Free-text compound expression parser
 │  ├─ Provider/     # Unit definition providers (hard-coded, JSON-backed)
+│  ├─ UnitConverter/# Single-value converter bridged through the base unit
 │  └─ Utilities/   # Conversion-specific exceptions
 └─ ConvertTest/     # MSTest test project
 ```
@@ -104,6 +105,14 @@ implementations are provided:
   `appsettings.json` (System.Text.Json, string enum conversion).
 
 Lookup is case-insensitive.
+
+## Single-Value Converter
+
+`UnitConverter.Convert(value, fromSymbol, toSymbol)` looks both symbols up in
+the provider table, rejects unknown symbols with `UnknownUnitException`, and
+rejects conversions between different quantities with
+`IncompatibleUnitsException`. Matching units are bridged through the base unit
+by the resolved strategy.
 
 ## Assumptions and Omissions
 
