@@ -42,5 +42,22 @@ dotnet run --project ConvertEngine/ConvertEngine.csproj
 
 dotnet test ConvertEngine.sln
 
+## Project Structure
+## Domain Model
+
+The engine treats quantity, unit, name, and symbol as first-class concepts
+rather than strings scattered through the conversion logic.
+
+- `Quantity`: Temperature, Length, Mass, Pressure — units of different
+  quantities are never interchangeable.
+- `ConversionMode`: `Linear` (factor only) or `Affine` (factor plus offset,
+  used by temperature scales).
+- `UnitDefinition`: a named unit tied to one quantity, with the bridge to the
+  quantity's base unit: `base = value * FactorToBase + OffsetToBase`.
+- `ParsedSegment`: one value/unit pair in a compound expression, e.g. the
+  "2 in" part of "10 ft 2 in".
+
+Models are immutable (`init` properties); conversion formulas live in the
+strategy layer, not in the model.
 
 
