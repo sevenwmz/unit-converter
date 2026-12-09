@@ -27,7 +27,9 @@ dotnet test ConvertEngine.sln
 ```
 unit-converter/
 ├─ ConvertEngine/   # Conversion library + console client (Exe)
-│  └─ Model/        # Domain types: quantity, mode, unit definition, segment
+│  ├─ Model/       # Domain types: quantity, mode, unit definition, segment
+│  ├─ Interface/   # Provider, strategy, factory, parser contracts
+│  └─ Utilities/   # Conversion-specific exceptions
 └─ ConvertTest/     # MSTest test project
 ```
 
@@ -47,3 +49,17 @@ rather than strings scattered through the conversion logic.
 
 Models are immutable (`init` properties); conversion formulas live in the
 strategy layer, not in the model.
+
+
+## Architecture
+
+The engine depends on interfaces, not on concrete providers or strategies:
+
+- `IUnitDefinitionProvider` — where unit definitions come from.
+- `IConversionStrategy` — linear vs. affine conversion to/from the base unit.
+- `IConversionStrategyFactory` — picks the strategy for a unit's mode.
+- `ICompoundExpressionParser` — turns free-text compound expressions into segments.
+
+Concrete implementations are swapped in behind these contracts; adding a new
+unit or a new definition source does not change the converter logic.
+
