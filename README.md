@@ -94,7 +94,24 @@ throws `UnknownUnitException`.
 
 ## Unit Definitions Provider
 
-`IUnitDefinitionProvider` supplies the symbol-indexed definition table. The
-hard-coded provider groups units by quantity (temperature, length, mass,
-pressure) and concatenates them; adding a unit is a local change inside one
-group, with no change to conversion logic. Lookup is case-insensitive.
+`IUnitDefinitionProvider` supplies the symbol-indexed definition table. Two
+implementations are provided:
+
+- `HardCodedUnitProvider` groups units by quantity (temperature, length, mass,
+  pressure) and concatenates them; adding a unit is a local change inside one
+  group, with no change to conversion logic.
+- `AppSettingsUnitProvider` reads the same shape of definitions from
+  `appsettings.json` (System.Text.Json, string enum conversion).
+
+Lookup is case-insensitive.
+
+## Assumptions and Omissions
+
+- Arithmetic uses `double`; the console formats results to four decimal places
+  and tests compare with a `1e-6` tolerance. `decimal` was not adopted.
+- Supported quantities are temperature, length, mass, and pressure. Volume,
+  force, and other quantities are out of scope.
+- Unit-system presets (e.g. default SI vs. US units) and localized unit names
+  are not implemented.
+- Compound free-text input such as `10 ft 2 in` is supported; a single
+  value/unit pair is the common case.
