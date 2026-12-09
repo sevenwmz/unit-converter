@@ -142,6 +142,11 @@ aligned with the test anchors, and then enters an interactive loop:
 - Results are formatted to four decimal places; converter exceptions are printed
   as friendly error messages without crashing the loop.
 
+The DI container is an assembly convenience, not a hard requirement: the engine
+can be wired manually by constructing the provider (`HardCodedUnitProvider` or
+`AppSettingsUnitProvider`), strategy factory, parser, and both converters
+directly. A commented manual-wiring snippet is left in `Program.cs`.
+
 ## Assumptions and Omissions
 
 - Arithmetic uses `double`; the console formats results to four decimal places

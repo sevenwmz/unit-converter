@@ -29,6 +29,24 @@ var compound = serviceProvider.GetRequiredService<CompoundUnitConverter>();
 
 RunDemo(unit, compound);
 
+// ---------- Alternative: manual assembly without the DI container ----------
+// The container is the default wiring above. The DI package is not required:
+// you can assemble the dependencies manually by constructing the provider,
+// factory, parser, and converters directly. The provider can be either the
+// hard-coded definitions or the JSON-backed provider:
+//
+//   var provider = new HardCodedUnitProvider();
+//   // var provider = new AppSettingsUnitProvider(
+//   //     Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
+//
+//   var factory = new ConversionStrategyFactory();
+//   var parser = new CompoundExpressionParser();
+//   var unit = new UnitConverter(provider, factory);
+//   var compound = new CompoundUnitConverter(provider, factory, parser);
+//
+// The same `unit` and `compound` variables are then used by RunDemo(...) and
+// the interactive loop below.
+
 // ---------- Interactive input ----------
 Console.WriteLine("--- Interactive conversion (enter q to quit) ---");
 Console.WriteLine("Pair:     value fromUnit toUnit            e.g. 20 °C K, 1 ft m, 1 kg g, 1 bar Pa");
