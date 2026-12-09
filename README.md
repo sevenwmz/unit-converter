@@ -29,6 +29,7 @@ unit-converter/
 ├─ ConvertEngine/   # Conversion library + console client (Exe)
 │  ├─ Model/       # Domain types: quantity, mode, unit definition, segment
 │  ├─ Interface/   # Provider, strategy, factory, parser contracts
+│  ├─ Strategy/    # Linear/affine strategies and the mode factory
 │  └─ Utilities/   # Conversion-specific exceptions
 └─ ConvertTest/     # MSTest test project
 ```
@@ -63,3 +64,20 @@ The engine depends on interfaces, not on concrete providers or strategies:
 Concrete implementations are swapped in behind these contracts; adding a new
 unit or a new definition source does not change the converter logic.
 
+## Conversion Model
+
+Each quantity has one base unit; every other unit bridges to it with a
+factor and optional offset:
+
+- Linear: `base = value * FactorToBase`, back: `value = base / FactorToBase`.
+- Affine: `base = value * FactorToBase + OffsetToBase`, back:
+  `value = (base - OffsetToBase) / FactorToBase`.
+
+Temperature is affine (it carries a zero-point offset); length, mass, and
+pressure are linear.
+
+### Precision and Rounding
+
+- Internal arithmetic uses `double`.
+- Tests compare with a tolerance of `1e-6`; the console client formats
+  results to four decimal places.
