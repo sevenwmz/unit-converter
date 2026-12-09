@@ -9,6 +9,14 @@ explicit error.
 
 - [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) or later.
 
+## Dependencies
+
+- The library uses the .NET standard library only.
+- The test framework is MSTest 3.1.1 (plus the test SDK and coverlet collector).
+- The console client references `Microsoft.Extensions.DependencyInjection` 6.0.1
+  solely to assemble the engine; the library itself has no third-party package.
+- No existing units library (UnitsNet or similar) is used.
+
 ## Build, Run, Test
 
 ```bash
@@ -150,10 +158,39 @@ aligned with the test anchors, and then enters an interactive loop:
 - **Process:** the library was built test-first. Each component (strategy,
   parser, provider, converter) landed as a red test commit followed by a green
   implementation commit; the commit history shows the red-green sequence.
-- **AI assistance:** AI was used to scaffold the solution and draft tests and
-  implementation code; conversion anchors, arithmetic, and the resulting
-  build/test state were verified locally on the machine.
 - **Next steps:** switch the arithmetic to `decimal` if financial or
   high-precision use is expected; add unit-system presets (SI vs. US units);
   expose a configuration flag to choose between the hard-coded and JSON
   provider; add more quantities beyond temperature, length, mass, and pressure.
+
+## AI Usage
+
+- **Tool:** Doubao AI assistant (豆包), paired with the local VS2022 / .NET 6
+  workflow on Windows.
+- **What it touched:** solution and project scaffolding, red test drafts, green
+  implementation drafts, the README draft, and review of the conversion anchors.
+  Every line was owned and verified locally; the build and test state were
+  checked on the machine, not assumed from the draft.
+- **Representative prompts:**
+  - "Build test-first: write failing tests for the linear and affine strategies
+    before any implementation."
+  - "Implement the compound expression parser: split on multiple whitespace
+    kinds, parse numbers with the invariant culture, and reject unknown units."
+  - "Assemble the provider, strategy factory, parser, and both converters in the
+    console client behind constructor injection."
+  - "Verify the temperature, length, mass, and pressure anchor values against
+    the specified definitions."
+- **Judgement:**
+  - **Kept:** constructor injection, interface-driven decoupling, a factory that
+    caches the two stateless strategies, and tests split by component rather than
+    by quantity.
+  - **Adapted:** temperature console aliases are normalized in the client layer,
+    so the engine stays unit-symbol clean.
+  - **Rejected:** an abstract base-class inheritance hierarchy; storing
+    conversion formulas as strings in configuration; a custom dictionary
+    extension. The arithmetic stays on `double` for this submission; `decimal`
+    is a listed next step.
+
+## Time Spent
+
+- <to fill: actual hours spent on the exercise, e.g. 3.5 hours>
