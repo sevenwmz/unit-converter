@@ -46,16 +46,15 @@ public sealed class CompoundUnitConverter
         if (!definitions.TryGetValue(toSymbol, out var to))
             throw new UnknownUnitException(toSymbol);
 
-        Quantity quantity = segments[0].Unit.Quantity;
-        if (to.Quantity != quantity)
-            throw new IncompatibleUnitsException(to.Name, segments[0].Unit.Name);
+        // The target unit is the reference: every segment must share its
+        // quantity. If any segment differs, the conversion cannot proceed.
+        var mismatched = segments.FirstOrDefault(s => s.Unit.Quantity != to.Quantity);
+        if (mismatched is not null)
+            throw new IncompatibleUnitsException(mismatched.Unit.Name, to.Name);
 
         double baseValue = 0;
         foreach (var segment in segments)
         {
-            if (segment.Unit.Quantity != quantity)
-                throw new IncompatibleUnitsException(segment.Unit.Name, segments[0].Unit.Name);
-
             var strategy = _strategyFactory.Resolve(segment.Unit.Mode);
             baseValue += strategy.ToBase(segment.Value, segment.Unit);
         }
